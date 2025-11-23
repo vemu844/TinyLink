@@ -1,0 +1,18 @@
+import prisma from "@/lib/prisma";
+
+export default async function StatsPage({ params }: any) {
+  const link = await prisma.link.findUnique({
+    where: { code: params.code },
+  });
+
+  if (!link) return <h1>Not Found</h1>;
+
+  return (
+    <div>
+      <h1>Stats for {link.code}</h1>
+      <p>Target: {link.targetUrl}</p>
+      <p>Total Clicks: {link.totalClicks}</p>
+      <p>Last Clicked: {String(link.lastClicked)}</p>
+    </div>
+  );
+}
